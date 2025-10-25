@@ -1,0 +1,29 @@
+orb:
+  config_manager:
+    active: local
+
+  backends:
+    common:
+      diode:
+        target: grpc://localhost:8080/diode
+        client_id: ${DIODE_CLIENT_ID}
+        client_secret: ${DIODE_CLIENT_SECRET}
+        agent_name: orb_agent_test
+        dry_run: false
+        dry_run_output_dir: /opt/orb
+    network_discovery:
+      host: localhost
+      port: 8073
+      log_level: INFO
+      log_format: JSON
+
+  policies:
+    network_discovery:
+      network_scan:
+        config:
+          schedule: "*/5 * * * *"
+          timeout: 5
+        scope:
+          targets:
+            - "127.0.0.1/32"
+            - "192.168.1.1/32"
